@@ -1,0 +1,145 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>OnionLab v2.0 // Deep Dark Web Cyber Security Lab</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <!-- Top Educational Sandbox Banner -->
+  <header class="lab-banner">
+    <div class="lab-banner-left">
+      <span class="badge-safe">SAFE SANDBOX LAB v2.0</span>
+      <span id="banner-text">100% Offline Educational Simulator — Real Dark Web UI Patterns &amp; Threat Analysis.</span>
+    </div>
+    <div class="lab-banner-right">
+      <button id="lang-toggle" class="btn-small" title="Switch Language">සිංහල / EN</button>
+      <button id="inspector-toggle" class="btn-small">[ DevTools Log ]</button>
+      <button id="missions-toggle" class="btn-small">[ Missions: <span id="mission-count">0/8</span> ]</button>
+      <span class="opsec-meter">OPSEC: <strong id="opsec-score">100</strong>%</span>
+    </div>
+  </header>
+
+  <!-- Simulated Tor / Onion Browser Chrome -->
+  <div class="browser-shell">
+    <!-- Browser Tabs -->
+    <div class="browser-tabs" id="browser-tabs">
+      <button class="tab-btn active" data-page="search">OnionSearch (Ahmia-style)</button>
+      <button class="tab-btn" data-page="wiki">Hidden Wiki</button>
+      <button class="tab-btn" data-page="ti_scanner">TI URL Scanner</button>
+      <button class="tab-btn" data-page="i2p_console">I2P Console (127.0.0.1:7657)</button>
+      <button class="tab-btn" data-page="archive">OSINT Archive</button>
+    </div>
+
+    <!-- Navigation & Security Toolbar -->
+    <div class="browser-toolbar">
+      <div class="nav-buttons">
+        <button id="btn-back" class="nav-btn" title="Back">&lt;</button>
+        <button id="btn-home" class="nav-btn" title="Search Home">HOME</button>
+        <button id="btn-new-circuit" class="nav-btn" title="New Tor Circuit">New Circuit</button>
+      </div>
+
+      <div class="address-bar">
+        <span class="onion-lock" id="onion-status">[ONION v3]</span>
+        <input type="text" id="url-input" readonly value="juhanurmihxlp77nkq76byazcldy2hlmovfu2epvl5ankdibsot4csyd.onion" />
+      </div>
+
+      <div class="security-controls">
+        <label for="security-level" id="lbl-sec-level">Security:</label>
+        <select id="security-level">
+          <option value="standard">Standard (JS Enabled)</option>
+          <option value="safer">Safer (JS Restricted)</option>
+          <option value="safest">Safest (JS Disabled)</option>
+        </select>
+      </div>
+    </div>
+
+    <!-- Tor Circuit & Status Strip -->
+    <div class="circuit-strip">
+      <div class="circuit-path">
+        <span class="node-label">Tor Circuit:</span>
+        <span id="circuit-nodes">You -&gt; [DE Guard] -&gt; [NL Middle] -&gt; [CH Rendezvous] -&gt; .onion</span>
+      </div>
+      <div class="circuit-right">
+        <span class="js-indicator" id="js-indicator">JS: ON (Risky)</span>
+        <span class="fp-indicator" id="fp-indicator">Fingerprint: EXPOSED</span>
+      </div>
+    </div>
+
+    <!-- Main Content Area + Optional Live OPSEC DevTools Drawer -->
+    <div class="workspace-split">
+      <main class="browser-viewport" id="viewport">
+        <!-- Dynamic simulated dark web pages rendered here -->
+      </main>
+
+      <!-- Live OPSEC / Network Inspector (Like Browser DevTools) -->
+      <aside class="inspector-drawer hidden" id="inspector-drawer">
+        <div class="inspector-header">
+          <span>OPSEC &amp; NETWORK INSPECTOR</span>
+          <button id="clear-logs" class="btn-small">Clear</button>
+        </div>
+        <div class="inspector-metrics">
+          <div>Real IP Leak: <span id="metric-ip" class="m-ok">NONE (Tor Routed)</span></div>
+          <div>WebRTC: <span id="metric-webrtc" class="m-warn">ENABLED</span></div>
+          <div>JavaScript: <span id="metric-js" class="m-warn">ACTIVE</span></div>
+          <div>DNS Mode: <span class="m-ok">SOCKS5h (.onion)</span></div>
+        </div>
+        <div class="inspector-logs" id="inspector-logs">
+          <div class="log-entry info">[SYS] OnionLab v2.0 Sandbox initialized.</div>
+        </div>
+      </aside>
+    </div>
+  </div>
+
+  <!-- Lab Missions Drawer -->
+  <aside class="missions-panel hidden" id="missions-panel">
+    <div class="panel-header">
+      <h2 id="missions-title">Cyber Lab Missions (0/8)</h2>
+      <button id="close-missions" class="btn-small">[X]</button>
+    </div>
+    <p class="panel-desc" id="missions-desc">
+      Complete these 8 real-world scenarios safely without triggering OPSEC traps.
+    </p>
+    <ul class="mission-list" id="mission-list"></ul>
+    <div class="panel-footer">
+      <button id="reset-lab" class="btn-danger-outline">Reset Lab Progress</button>
+    </div>
+  </aside>
+
+  <!-- Instant Danger / Educational Feedback Modal -->
+  <div class="modal-overlay hidden" id="alert-modal">
+    <div class="modal-box" id="modal-box">
+      <div class="modal-header" id="modal-header">
+        <span id="modal-badge">[!] OPSEC BREACH</span>
+        <h3 id="modal-title">Trap Triggered</h3>
+      </div>
+      <div class="modal-body">
+        <div class="alert-section">
+          <h4 id="lbl-what-happened">What happened?</h4>
+          <p id="modal-what"></p>
+        </div>
+        <div class="alert-section">
+          <h4 id="lbl-why-dangerous">Why is this dangerous in the real world?</h4>
+          <p id="modal-why"></p>
+        </div>
+        <div class="alert-section forensic-box">
+          <h4 id="lbl-forensics">Technical Forensics (Deep Dive):</h4>
+          <p id="modal-forensics"></p>
+        </div>
+        <div class="alert-section safe-tip">
+          <h4 id="lbl-how-safe">How to stay safe (Lab Rule):</h4>
+          <p id="modal-safe"></p>
+        </div>
+      </div>
+      <div class="modal-footer">
+        <span class="score-delta" id="modal-score-delta"></span>
+        <button id="modal-close" class="btn-primary">Understood — Return to Lab</button>
+      </div>
+    </div>
+  </div>
+
+  <script src="data.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
